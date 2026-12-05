@@ -1,0 +1,7 @@
+# Repo công khai: chặn các file thường chứa secret
+.env
+.env.*
+*.pem
+*.key
+*secret*
+!README.md

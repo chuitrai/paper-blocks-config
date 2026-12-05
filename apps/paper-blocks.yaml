@@ -1,0 +1,31 @@
+# ArgoCD Application nhiều nguồn: CHART lấy từ repo app, VALUES lấy từ repo config này.
+# Áp dụng một lần để "mồi" (kubectl apply); từ đó ArgoCD tự theo dõi git.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: paper-blocks
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io   # xoá Application thì dọn luôn tài nguyên nó tạo (trừ PVC, xem annotation Delete=false)
+spec:
+  project: default
+  sources:
+    - repoURL: https://github.com/chuitrai/paper-blocks.git
+      targetRevision: main
+      path: app/chart/paper-blocks
+      helm:
+        releaseName: pb
+        valueFiles:
+          - $values/values-prod.yaml      # "$values" trỏ tới nguồn thứ hai (ref: values)
+    - repoURL: https://github.com/chuitrai/paper-blocks-config.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: paper-blocks
+  syncPolicy:
+    automated:
+      prune: true       # xoá tài nguyên không còn trong git (PVC được miễn nhờ Prune=false)
+      selfHeal: true    # ai sửa tay trên cụm thì ArgoCD trả về đúng trạng thái trong git
+    syncOptions:
+      - CreateNamespace=true
