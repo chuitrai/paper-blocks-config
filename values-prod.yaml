@@ -17,6 +17,6 @@ passwordLogin: true
 # Client secret đặt vào Secret của cụm, không ghi ở đây.
 github:
   clientId: ""
-  redirectUrl: "http://192.168.56.11:30080/api/v1/auth/github/callback"
-  adminLogin: "chuitrai"
-  frontendUrl: "http://192.168.56.11:30080/"
+  redirectUrl: ""
+  adminLogin: ""
+  frontendUrl: ""
