@@ -8,7 +8,7 @@ api:
 
 web:
   image:
-    tag: "0.1.0"        # CI (phase 4) sửa dòng này
+    tag: "0.2.0"        # CI (phase 4) sửa dòng này
 
 # Đăng nhập mật khẩu chỉ để chạy ma trận barem và chụp evidence. Tắt khi nộp nếu không cần.
 passwordLogin: true
